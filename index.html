@@ -1,0 +1,2386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你在异性眼里有多难追 · 8 题体验版</title>
+<meta name="description" content="8 道题，测出你在异性眼里的难度等级、四维粗分和一句判词。娱乐向自我探索，不构成心理诊断或建议。">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="robots" content="noindex">
+<!-- ============================================================
+     博主改这里：把 buyUrl 换成你的店铺 / 收款链接（默认 '#'）
+     完整版口令在 full 页面的 fullCode（默认 PURSUIT）
+     改完重新运行 node build-single.mjs
+     ============================================================ -->
+<script>
+window.__PURSUIT_TEST__ = {
+  "mode": "free",
+  "buyUrl": "#",
+  "fullUrl": "v/m7q2x9k4.html",
+  "freeUrl": ""
+};
+</script>
+<style>
+/* ============================================================
+   《你在异性眼里有多难追》· PURSUIT INDEX
+   视觉：近黑 / 纸白 / 珊瑚红 · 衬线标题 + 无衬线正文
+   ============================================================ */
+
+:root {
+  --bg: #0A0A0B;
+  --panel: #101012;
+  --paper: #F4EEE5;
+  --dim: rgba(244, 238, 229, 0.62);
+  --dimmer: rgba(244, 238, 229, 0.38);
+  --line: rgba(244, 238, 229, 0.12);
+  --line-soft: rgba(244, 238, 229, 0.07);
+  --coral: #FF5646;
+  --coral-soft: rgba(255, 86, 70, 0.1);
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --mono: "SF Mono", "Cascadia Mono", "Consolas", "Noto Sans SC", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--coral);
+  outline-offset: 3px;
+}
+
+#app,
+#gate {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 22px 64px;
+  background: var(--bg);
+}
+
+@media (min-width: 520px) {
+  body {
+    background: #070708;
+  }
+
+  #app,
+  #gate {
+    padding-left: 30px;
+    padding-right: 30px;
+    border-left: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+}
+
+/* ---------------- shared ---------------- */
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 20px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  color: var(--dimmer);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand .l {
+  color: rgba(244, 238, 229, 0.9);
+}
+
+.view {
+  display: none;
+}
+
+.view.on {
+  display: block;
+  animation: rise 0.4s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--coral);
+  text-transform: uppercase;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px 18px;
+  background: var(--coral);
+  border: 1px solid var(--coral);
+  border-radius: 0;
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-align: center;
+  transition: opacity 0.18s ease, transform 0.12s ease;
+}
+
+.btn:hover { opacity: 0.88; }
+.btn:active { transform: translateY(1px); }
+
+.btn.ghost {
+  background: transparent;
+  border-color: rgba(244, 238, 229, 0.4);
+  color: var(--paper);
+}
+
+.btn.copy {
+  background: transparent;
+  border-color: rgba(255, 86, 70, 0.6);
+  color: var(--coral);
+}
+
+.btn.small {
+  width: auto;
+  margin: 0;
+  padding: 8px 11px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.foot-note {
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--dimmer);
+  text-align: center;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- intro ---------------- */
+
+.intro {
+  padding-top: 54px;
+}
+
+.hero {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 9.2vw, 44px);
+  line-height: 1.34;
+  letter-spacing: 0.005em;
+}
+
+.hero em {
+  font-style: normal;
+  color: var(--coral);
+}
+
+.lead {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--dim);
+}
+
+.lead b {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.lead .thesis {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--paper);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.meta span {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.intro .btn { margin-top: 26px; }
+
+/* ---------------- quiz ---------------- */
+
+.quiz { padding-top: 10px; }
+
+.qhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+  margin-top: 12px;
+}
+
+.qidx {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--coral);
+  font-variant-numeric: tabular-nums;
+}
+
+.qidx .total { color: var(--dimmer); }
+
+.qback {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.qback:hover { color: var(--paper); }
+.qback:disabled { opacity: 0.3; cursor: default; }
+
+.progress {
+  height: 2px;
+  margin-top: 12px;
+  background: rgba(244, 238, 229, 0.12);
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--coral);
+  transition: width 0.28s ease;
+}
+
+.qtext {
+  margin-top: 38px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(24px, 6.6vw, 30px);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+.opts {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 16px 16px 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: rgba(244, 238, 229, 0.9);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.opt:hover { border-color: rgba(244, 238, 229, 0.28); }
+
+.opt .n {
+  flex: none;
+  padding-top: 1px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: var(--dimmer);
+}
+
+.opt .t { flex: 1; }
+
+.opt.picked {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+}
+
+.opt.picked .n { color: var(--coral); }
+
+.qhint {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--dimmer);
+  text-align: center;
+}
+
+/* ---------------- gate ---------------- */
+
+#gate { padding-bottom: 48px; }
+
+.gate-body { padding-top: 50px; }
+
+.gate h1 {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 9.2vw, 44px);
+  line-height: 1.34;
+}
+
+.gate h1 em {
+  font-style: normal;
+  color: var(--coral);
+}
+
+.gate .lead {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.field { margin-top: 28px; }
+
+.field label {
+  display: block;
+  margin-bottom: 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.code-input {
+  display: block;
+  width: 100%;
+  padding: 16px 16px;
+  background: var(--panel);
+  border: 1px solid rgba(244, 238, 229, 0.2);
+  border-radius: 0;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.code-input::placeholder {
+  color: rgba(244, 238, 229, 0.22);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.code-input:focus { border-color: var(--coral); }
+
+.gate-error {
+  min-height: 20px;
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--coral);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.gate-error.show { opacity: 1; }
+
+.gate .btn { margin-top: 6px; }
+
+.gate-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--dimmer);
+}
+
+.linkbtn {
+  padding: 0 0 2px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 238, 229, 0.28);
+  color: var(--paper);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.linkbtn:hover { border-color: var(--coral); color: var(--coral); }
+
+.gate-note {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--dimmer);
+}
+
+/* ---------------- result: header ---------------- */
+
+.result { padding-top: 2px; }
+
+.view.result { padding-bottom: 30px; }
+
+.res-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.copy-mini {
+  flex: none;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 86, 70, 0.4);
+  color: var(--coral);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.res-top {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.scoreline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.score .big {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(88px, 27vw, 118px);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.score .cap {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  color: var(--dimmer);
+}
+
+.lvblock {
+  padding-bottom: 3px;
+  text-align: right;
+}
+
+.lvbadge {
+  display: inline-block;
+  padding: 6px 9px;
+  border: 1px solid var(--coral);
+  color: var(--coral);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+}
+
+.lvname {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 7.2vw, 34px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 24px;
+}
+
+.track i {
+  height: 3px;
+  background: rgba(244, 238, 229, 0.14);
+}
+
+.track i.on { background: var(--coral); }
+
+.track-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--dimmer);
+}
+
+.track-labels span { text-align: center; }
+.track-labels span:first-child { text-align: left; }
+.track-labels span:last-child { text-align: right; }
+
+.verdict-k {
+  margin-top: 30px;
+  color: var(--dim);
+}
+
+.verdict {
+  margin-top: 10px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--coral);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(22px, 5.8vw, 28px);
+  line-height: 1.58;
+  letter-spacing: 0.005em;
+}
+
+.read {
+  margin-top: 18px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--dim);
+}
+
+.whisper {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--paper);
+}
+
+.whisper::before {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin-top: 9px;
+  background: var(--coral);
+  content: "";
+}
+
+.whisper .lab {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  color: var(--dimmer);
+}
+
+.remind {
+  margin-top: 18px;
+  padding: 14px 15px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--dim);
+}
+
+.remind b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--coral);
+}
+
+/* ---------------- result: sections ---------------- */
+
+.sec { margin-top: 36px; }
+
+.sec-h {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.sec-h .no { color: var(--coral); }
+.sec-h .en { color: var(--dimmer); }
+
+.sec-h .rule {
+  flex: 1;
+  height: 1px;
+  margin-left: 3px;
+  background: var(--line-soft);
+}
+
+.sec-note {
+  margin-top: 11px;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--dimmer);
+}
+
+/* ---------------- result: dimensions ---------------- */
+
+.dims { display: grid; }
+
+.dim {
+  display: grid;
+  grid-template-columns: 46px 1fr 34px;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.dim .k {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dim .code {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--coral);
+}
+
+.dim .nm {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.dim .bar {
+  position: relative;
+  height: 4px;
+  background: rgba(244, 238, 229, 0.09);
+  overflow: hidden;
+}
+
+.dim .bar i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(244, 238, 229, 0.72);
+}
+
+.dim .v {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- result: radar ---------------- */
+
+.radar-wrap {
+  margin: 0 -6px;
+}
+
+.radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.radar .ring {
+  fill: none;
+  stroke: rgba(244, 238, 229, 0.1);
+  stroke-width: 1;
+}
+
+.radar .ring.main { stroke: rgba(244, 238, 229, 0.18); }
+
+.radar .axis {
+  stroke: rgba(244, 238, 229, 0.1);
+  stroke-width: 1;
+}
+
+.radar .tick {
+  fill: rgba(244, 238, 229, 0.34);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.02em;
+}
+
+.radar .lab {
+  fill: rgba(244, 238, 229, 0.86);
+  font-family: var(--sans);
+  font-size: 12.5px;
+}
+
+.radar .shape {
+  fill: rgba(255, 86, 70, 0.17);
+  stroke: var(--coral);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.radar .dot { fill: var(--coral); }
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+  border: 1px solid var(--line);
+}
+
+.readout div {
+  padding: 11px 4px 10px;
+  border-left: 1px solid var(--line);
+  text-align: center;
+}
+
+.readout div:first-child { border-left: 0; }
+
+.readout .s {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+}
+
+.readout .n {
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout .t {
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--dimmer);
+}
+
+/* ---------------- result: type ---------------- */
+
+.typecard {
+  padding: 20px 18px;
+  border: 1px solid rgba(244, 238, 229, 0.14);
+  background: var(--panel);
+}
+
+.type-kicker {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  color: var(--coral);
+}
+
+.type-name {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+.type-one {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.type-profile {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 14px;
+  line-height: 1.95;
+  color: rgba(244, 238, 229, 0.85);
+}
+
+/* ---------------- result: lists ---------------- */
+
+.list { display: grid; }
+
+.mistake {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(244, 238, 229, 0.86);
+}
+
+.mistake:first-child { border-top: 1px solid var(--line-soft); }
+
+.mistake .n {
+  padding-top: 4px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+}
+
+.moments { display: grid; }
+
+.moment {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.moment:first-child { border-top: 1px solid var(--line-soft); }
+
+.moment .n {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--coral);
+  font-variant-numeric: tabular-nums;
+}
+
+.moment p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(244, 238, 229, 0.86);
+}
+
+.steps { display: grid; }
+
+.step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.step:first-child { border-top: 1px solid var(--line-soft); }
+
+.step .n {
+  padding-top: 5px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+}
+
+.step p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(244, 238, 229, 0.88);
+}
+
+.action {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.action:first-child { border-top: 1px solid var(--line-soft); }
+
+.action b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--paper);
+}
+
+.action p {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--dim);
+}
+
+.compromise {
+  padding: 22px 18px;
+  border: 1px solid rgba(255, 86, 70, 0.34);
+  background: rgba(255, 86, 70, 0.05);
+}
+
+.compromise p {
+  font-family: var(--serif);
+  font-size: clamp(19px, 4.8vw, 23px);
+  line-height: 1.8;
+  color: var(--paper);
+}
+
+.compromise p + p { margin-top: 10px; }
+
+.compromise b {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+/* ---------------- result: locked ---------------- */
+
+.locked {
+  margin-top: 4px;
+  border: 1px solid rgba(244, 238, 229, 0.16);
+  background: var(--panel);
+}
+
+.locked-head {
+  padding: 18px 18px 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  color: var(--coral);
+}
+
+.locked-title {
+  padding: 8px 18px 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.locked-list {
+  padding: 14px 18px 0;
+  list-style: none;
+}
+
+.locked-list li {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+
+.locked-list li:last-child { border-bottom: 0; }
+
+.locked-list .n {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--dimmer);
+}
+
+.locked .btn {
+  width: calc(100% - 36px);
+  margin: 16px 18px 0;
+}
+
+.locked-foot {
+  padding: 12px 18px 18px;
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--dimmer);
+  text-align: center;
+}
+
+.locked-foot .linkbtn { font-size: 11px; }
+
+/* ---------------- result: copy / toast / disclaimer ---------------- */
+
+.copy-block { margin-top: 4px; }
+
+.copy-note {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+.tagline {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-left: 2px solid var(--coral);
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+}
+
+.copy-block .btn { margin-top: 16px; }
+
+.copy-preview {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.copy-preview summary {
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--dimmer);
+  cursor: pointer;
+}
+
+.copy-preview summary::-webkit-details-marker { display: none; }
+
+.copy-preview summary::before {
+  margin-right: 6px;
+  color: var(--coral);
+  content: "+";
+}
+
+.copy-preview[open] summary::before { content: "−"; }
+
+.copy-preview pre {
+  margin-top: 10px;
+  padding: 12px 13px;
+  background: var(--panel);
+  border-left: 2px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  z-index: 60;
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--bg);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.disclaimer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  background: rgba(10, 10, 11, 0.96);
+  border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.disclaimer .in {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 10px 22px calc(10px + env(safe-area-inset-bottom));
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: rgba(244, 238, 229, 0.44);
+  text-align: center;
+}
+
+@media (min-width: 520px) {
+  .disclaimer .in {
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+}
+
+/* ---------------- print ---------------- */
+
+@media print {
+  html, body { background: #fff; color: #0A0A0B; }
+  #app, #gate { max-width: 100%; border: 0; }
+  .no-print, .disclaimer, .toast, .copy-mini { display: none !important; }
+  .view.result { padding-bottom: 0; }
+  .typecard, .locked, .compromise, .panel, .remind, .tagline {
+    background: #fff;
+    border-color: #bbb;
+  }
+  .verdict, .copy-block { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div id="gate" hidden></div>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">这个测试需要开启 JavaScript 才能运行。</p></noscript>
+<script>
+function bootApp() {
+/* ============================================================
+   《你在异性眼里有多难追》· 数据与题库
+   唯一事实来源：内容模型.md
+   计分：每题 4 个选项，依次 3 / 2 / 1 / 0（3 分 = 更清晰、更好读）
+   ============================================================ */
+
+const PRODUCT = {
+  name: '你在异性眼里有多难追',
+  en: 'PURSUIT INDEX',
+  tag: '#你在异性眼里有多难追',
+};
+
+const DIMS = [
+  { key: 'S', name: '信号', en: 'SIGNAL', desc: '你让别人读懂你心意的成本', low: '喜欢藏在细节里，等对方猜' },
+  { key: 'G', name: '门槛', en: 'GATE', desc: '你的准入条件是否明确、可达成', low: '标准存在但没说出来' },
+  { key: 'R', name: '节奏', en: 'RHYTHM', desc: '你的反馈是否稳定、可预期', low: '忽冷忽热，靠心情' },
+  { key: 'C', name: '内核', en: 'CORE', desc: '你的价值感是否依赖“被追”', low: '把被追当成评分' },
+];
+
+/* 难度等级：分数区间来自内容模型，不要改边界 */
+const LEVELS = [
+  {
+    lv: 'Lv.1',
+    name: '直球区',
+    min: 0,
+    max: 24,
+    verdict: '你不是好追，你只是把喜欢说得很清楚。',
+    read: '你的信号、门槛、节奏都相对透明。他很容易知道“我该做什么”，所以行动快。真正的风险不是没人追，是你太快把“被追”当成“被爱”。',
+    whyLabel: '他为什么行动',
+    why: '他看得懂，也承担得起。',
+    remind: '好追不等于廉价。别为了显得“有价值”去学欲擒故纵。',
+  },
+  {
+    lv: 'Lv.2',
+    name: '慢热区',
+    min: 25,
+    max: 44,
+    verdict: '你不是慢，你只是需要时间确认他不是一时兴起。',
+    read: '你会释放信号，但节奏偏慢；他通常要等上一阵才敢确定。多数人愿意等，但不确定要等多久。',
+    whyLabel: '他为什么停下',
+    why: '他知道要等，却看不到进度条。',
+    remind: '给他一个时间点，比给一句“再看看”更有用。',
+  },
+  {
+    lv: 'Lv.3',
+    name: '迷雾区',
+    min: 45,
+    max: 64,
+    verdict: '你不是难追，你是在等人猜对。',
+    read: '你并非没有好感，只是信号弱、门槛模糊、反馈不稳。他不是不喜欢你，是无法判断“再往前一步会不会越界”。',
+    whyLabel: '他为什么停下',
+    why: '他猜错两次，就不敢猜第三次。',
+    remind: '你想被读懂，却很少给出可读的信息。这是最容易被错过的一级。',
+  },
+  {
+    lv: 'Lv.4',
+    name: '高门区',
+    min: 65,
+    max: 82,
+    verdict: '你不是傲慢，你只是不愿为不值得的人降低标准。',
+    read: '你的门槛清楚，但很高；他知道要做什么，也知道自己现在够不够。追求者少，但一旦有人行动，成功率反而高。',
+    whyLabel: '他为什么停下',
+    why: '他在评估自己，不是在评估你。',
+    remind: '门槛可以高，但要让人看见“可以努力的方向”，否则等于没有门。',
+  },
+  {
+    lv: 'Lv.5',
+    name: '锁芯区',
+    min: 83,
+    max: 100,
+    verdict: '你不是没有门，你只是把钥匙藏得太深。',
+    read: '外表冷、信号少、准入条件极具体，但一旦对上，你的投入度很高。问题在于：几乎没人知道钥匙孔在哪。',
+    whyLabel: '他为什么停下',
+    why: '他不是不想进，是找不到入口。',
+    remind: '你不需要变热情，只需要把“钥匙的形状”说出来一次。',
+  },
+];
+
+/* 类型由四维最低的一维决定；并列时按 S > G > R > C 取前者 */
+const TYPES = {
+  S: {
+    key: 'S',
+    name: '雾里型',
+    en: 'FOG',
+    one: '你把喜欢藏在细节里，等他发现',
+    profile: '你把喜欢藏在细节里——多回一个表情、记住他随口说的话、把话题多留三秒。你默认他会发现，但多数人只会读字面。',
+    mistakes: ['你对他没兴趣', '你在养鱼', '你这个人很高冷'],
+    moments: [
+      '他问周末有空吗，你回“看情况”；',
+      '他连发三条，你只回一个表情；',
+      '他终于直接问“你是不是不喜欢我”，你说“你想多了”。',
+    ],
+    steps: [
+      '把“我在意你”说成一句话',
+      '给出具体时间，而不是“看情况”',
+      '拒绝时说明原因，别让他猜',
+      '允许他问笨问题',
+      '用行动复述一次你的喜欢',
+    ],
+  },
+  G: {
+    key: 'G',
+    name: '暗门型',
+    en: 'HIDDEN DOOR',
+    one: '你的标准存在，但没写出来',
+    profile: '你心里有一份标准，却从没写下来。你希望他“自己懂”，懂不了就扣分。结果是他连规则都不知道，就被淘汰了。',
+    mistakes: ['你要求很高', '你看不上他', '你在等更好的人'],
+    moments: [
+      '他说“我不知道你喜欢什么”，你说“你自己想”；',
+      '他做了件小事，你心里加分，但没告诉他；',
+      '他问“我有没有机会”，你说“看你表现”。',
+    ],
+    steps: [
+      '写下你的三条硬标准',
+      '把“感觉”翻译成具体行为',
+      '当场说“我不喜欢这个”',
+      '给一个可执行的替代方案',
+      '让他知道“做到什么就够了”',
+    ],
+  },
+  R: {
+    key: 'R',
+    name: '过山车型',
+    en: 'ROLLERCOASTER',
+    one: '你的反馈忽冷忽热，靠心情',
+    profile: '你心情好时能聊到凌晨，第二天可以一整天不回。你不是在玩手段，你只是跟着情绪走；但他读到的是“不确定”。',
+    mistakes: ['你在吊他', '你情绪化', '你对这段关系不认真'],
+    moments: [
+      '你聊到凌晨，第二天整天没消息；',
+      '他约你两次被拒，就不再约第三次；',
+      '你说“我最近有点乱”，然后消失三天。',
+    ],
+    steps: [
+      '忙的时候说一声',
+      '约定一个合理的回复时限',
+      '不拿沉默当惩罚',
+      '情绪上来先说“我需要十分钟”',
+      '稳定比热烈更能留下人',
+    ],
+  },
+  C: {
+    key: 'C',
+    name: '考场型',
+    en: 'EXAM HALL',
+    one: '你把“被追”当成价值的证明',
+    profile: '你把“被追”当成一张成绩单。他回得慢，你怀疑自己；他夸你，你怀疑他是不是对谁都这样。你不是缺爱，你是把评价权交出去了。',
+    mistakes: ['你好拿捏', '你缺爱', '你只是需要人陪'],
+    moments: [
+      '他晚回一小时，你开始算他是不是不够喜欢；',
+      '你答应约会，但全程在等他表现；',
+      '他夸你，你说“你是不是对谁都这样”。',
+    ],
+    steps: [
+      '把“他回不回”和“我值不值得”分开',
+      '记录三件与他无关的成就感',
+      '约会前定一个自己的目标',
+      '允许自己先喜欢',
+      '练习说“我想要”，而不是“你猜”',
+    ],
+  },
+  BAL: {
+    key: 'BAL',
+    name: '均衡型',
+    en: 'BALANCED',
+    one: '四维几乎一样高，你很少让人误读',
+    profile: '你的信号、门槛、节奏、内核几乎在同一水平线上：你能让人看懂，也守得住自己。真正的风险不是难追，是你太“正常”，对方找不到一个非你不可的理由。',
+    mistakes: ['你是不是对谁都这样', '你是不是没那么喜欢我', '你太淡定了，看不出你在想什么'],
+    moments: [
+      '他试探你，你如实回答，他反而不知道下一步该做什么；',
+      '你不玩暧昧，他以为你对他没兴趣；',
+      '你太稳定，他不敢确认你是不是“认真”。',
+    ],
+    steps: [
+      '喜欢就说，不用等他先开口',
+      '给他一点明确的特殊对待',
+      '允许关系里有情绪波动',
+      '别把“我不需要人”演得太满',
+      '主动一次，让他知道你有偏好',
+    ],
+  },
+};
+
+/* 完整版 24 题。选项顺序固定为 3 / 2 / 1 / 0，不要打乱 */
+const QUESTIONS = [
+  /* ---- S 信号 · 6 题 ---- */
+  {
+    id: 1, dim: 'S', q: '遇到有点心动的人，你会主动让他知道吗？',
+    o: [
+      { t: '会，明显到他能接住', v: 3 },
+      { t: '会，但只给一点点暗示', v: 2 },
+      { t: '基本不会，等他先开口', v: 1 },
+      { t: '不会，我怕显得廉价', v: 0 },
+    ],
+  },
+  {
+    id: 2, dim: 'S', q: '他问“周末有空吗”，你通常怎么回？',
+    o: [
+      { t: '直接说有空，给一个具体时间', v: 3 },
+      { t: '说“看情况”，再慢慢聊', v: 2 },
+      { t: '回得很慢，想显得不那么好约', v: 1 },
+      { t: '先不回，等他再问一次', v: 0 },
+    ],
+  },
+  {
+    id: 3, dim: 'S', q: '你开心或难过的时候，别人看得出来吗？',
+    o: [
+      { t: '看得出来，我不藏', v: 3 },
+      { t: '熟人看得出来', v: 2 },
+      { t: '不太会，习惯自己消化', v: 1 },
+      { t: '从不让别人看到', v: 0 },
+    ],
+  },
+  {
+    id: 4, dim: 'S', q: '别人夸你，你的第一反应是？',
+    o: [
+      { t: '谢谢，我也挺喜欢这一点', v: 3 },
+      { t: '有点不好意思，但接受', v: 2 },
+      { t: '立刻否认，说没有没有', v: 1 },
+      { t: '怀疑他有什么目的', v: 0 },
+    ],
+  },
+  {
+    id: 5, dim: 'S', q: '和喜欢的人聊天，你会主动抛话题吗？',
+    o: [
+      { t: '会，也能接住他的梗', v: 3 },
+      { t: '会，但怕打扰他', v: 2 },
+      { t: '他不问，我就不知道说什么', v: 1 },
+      { t: '我基本不主动', v: 0 },
+    ],
+  },
+  {
+    id: 6, dim: 'S', q: '他一直没有读懂你的暗示，你会？',
+    o: [
+      { t: '直接说清楚', v: 3 },
+      { t: '换一个更明显的方式', v: 2 },
+      { t: '算了，说明他不够喜欢我', v: 1 },
+      { t: '生闷气，然后疏远', v: 0 },
+    ],
+  },
+
+  /* ---- G 门槛 · 6 题 ---- */
+  {
+    id: 7, dim: 'G', q: '你心里有一份“什么样的人可以追我”的清单吗？',
+    o: [
+      { t: '有，而且条目不多', v: 3 },
+      { t: '有，但比较模糊', v: 2 },
+      { t: '有，而且很长', v: 1 },
+      { t: '没有，全看感觉', v: 0 },
+    ],
+  },
+  {
+    id: 8, dim: 'G', q: '他想知道“怎么做才能让你开心”，能从你这里得到答案吗？',
+    o: [
+      { t: '能，我会直接说', v: 3 },
+      { t: '大概能猜到', v: 2 },
+      { t: '很难，我自己也说不清', v: 1 },
+      { t: '不能，我不喜欢被研究', v: 0 },
+    ],
+  },
+  {
+    id: 9, dim: 'G', q: '你不喜欢他的某个行为时，会说出来吗？',
+    o: [
+      { t: '会，当下就说', v: 3 },
+      { t: '会，但用委婉的方式', v: 2 },
+      { t: '不会，忍着，然后默默扣分', v: 1 },
+      { t: '不会，直接消失', v: 0 },
+    ],
+  },
+  {
+    id: 10, dim: 'G', q: '你觉得“追你”这件事，需要他做到什么程度？',
+    o: [
+      { t: '真诚、稳定、尊重，就够了', v: 3 },
+      { t: '要有感觉，其他好说', v: 2 },
+      { t: '要各方面都比我强', v: 1 },
+      { t: '说不清，得看是谁', v: 0 },
+    ],
+  },
+  {
+    id: 11, dim: 'G', q: '如果有人直接问“我有没有机会”，你会？',
+    o: [
+      { t: '给一个诚实的答案', v: 3 },
+      { t: '说“再看看吧”', v: 2 },
+      { t: '绕开话题', v: 1 },
+      { t: '觉得被冒犯', v: 0 },
+    ],
+  },
+  {
+    id: 12, dim: 'G', q: '你的“不可以”，通常长什么样？',
+    o: [
+      { t: '明确的一句话', v: 3 },
+      { t: '一个不太高兴的表情', v: 2 },
+      { t: '已读不回', v: 1 },
+      { t: '消失一阵子再说', v: 0 },
+    ],
+  },
+
+  /* ---- R 节奏 · 6 题 ---- */
+  {
+    id: 13, dim: 'R', q: '他的邀约，你一般多久回复？',
+    o: [
+      { t: '当天，甚至几分钟内', v: 3 },
+      { t: '半天到一天', v: 2 },
+      { t: '两三天', v: 1 },
+      { t: '看心情，可能一周', v: 0 },
+    ],
+  },
+  {
+    id: 14, dim: 'R', q: '你会不会“故意晾着”喜欢的人？',
+    o: [
+      { t: '不会，喜欢就直说', v: 3 },
+      { t: '偶尔，怕太主动', v: 2 },
+      { t: '经常，想看他会不会追', v: 1 },
+      { t: '会，这是我的策略', v: 0 },
+    ],
+  },
+  {
+    id: 15, dim: 'R', q: '你回消息的速度稳定吗？',
+    o: [
+      { t: '稳定，忙也会说一声', v: 3 },
+      { t: '大致稳定', v: 2 },
+      { t: '忽快忽慢', v: 1 },
+      { t: '完全看当时心情', v: 0 },
+    ],
+  },
+  {
+    id: 16, dim: 'R', q: '他做了一件让你不舒服的事，你通常？',
+    o: [
+      { t: '当时说，不隔夜', v: 3 },
+      { t: '过一阵再说', v: 2 },
+      { t: '不说，但态度变冷', v: 1 },
+      { t: '冷处理，等他自己发现', v: 0 },
+    ],
+  },
+  {
+    id: 17, dim: 'R', q: '你会在关系里突然消失吗？',
+    o: [
+      { t: '不会', v: 3 },
+      { t: '很少', v: 2 },
+      { t: '有时候，需要一个人待着', v: 1 },
+      { t: '会，我需要空间，不想解释', v: 0 },
+    ],
+  },
+  {
+    id: 18, dim: 'R', q: '你对“确定关系”的态度是？',
+    o: [
+      { t: '喜欢就确认，不拖着', v: 3 },
+      { t: '需要一点时间，但会给期限', v: 2 },
+      { t: '走一步看一步', v: 1 },
+      { t: '我不喜欢被确定', v: 0 },
+    ],
+  },
+
+  /* ---- C 内核 · 6 题 ---- */
+  {
+    id: 19, dim: 'C', q: '一个人追你很久，你会因为“被喜欢”而开始喜欢他吗？',
+    o: [
+      { t: '不会，我分得清感动和喜欢', v: 3 },
+      { t: '可能会，如果他人不错', v: 2 },
+      { t: '会，被喜欢的感觉很好', v: 1 },
+      { t: '会，我怕错过就没人追了', v: 0 },
+    ],
+  },
+  {
+    id: 20, dim: 'C', q: '他三天没回消息，你会？',
+    o: [
+      { t: '各忙各的，回来再说', v: 3 },
+      { t: '有点在意，但不问', v: 2 },
+      { t: '反复看手机', v: 1 },
+      { t: '开始复盘自己说错了什么', v: 0 },
+    ],
+  },
+  {
+    id: 21, dim: 'C', q: '你觉得自己值得被喜欢吗？',
+    o: [
+      { t: '值得，这不需要证明', v: 3 },
+      { t: '大部分时候值得', v: 2 },
+      { t: '需要他不断确认', v: 1 },
+      { t: '不太确定', v: 0 },
+    ],
+  },
+  {
+    id: 22, dim: 'C', q: '一段关系里，你最怕的是？',
+    o: [
+      { t: '失去自己', v: 3 },
+      { t: '被辜负', v: 2 },
+      { t: '被冷落', v: 1 },
+      { t: '没人要', v: 0 },
+    ],
+  },
+  {
+    id: 23, dim: 'C', q: '他说“你太难追了”，你会？',
+    o: [
+      { t: '问他具体难在哪', v: 3 },
+      { t: '笑笑，不太在意', v: 2 },
+      { t: '有点得意，说明我值钱', v: 1 },
+      { t: '开始怀疑是不是自己的问题', v: 0 },
+    ],
+  },
+  {
+    id: 24, dim: 'C', q: '你追过别人吗？',
+    o: [
+      { t: '追过，也接受被拒绝', v: 3 },
+      { t: '暗示过，没明说', v: 2 },
+      { t: '没有，我拉不下脸', v: 1 },
+      { t: '没有，我等着别人来追', v: 0 },
+    ],
+  },
+];
+
+/* 免费版 8 题：S 1、2 ｜ G 7、9 ｜ R 13、15 ｜ C 20、23 */
+const FREE_IDS = [1, 2, 7, 9, 13, 15, 20, 23];
+
+/* 完整版最后两块（通用文案） */
+const ACTIONS = [
+  {
+    t: '一句话翻译',
+    body: '把“我今天有点累”翻译成“我今天不想说话，但你可以陪我待着”。',
+  },
+  {
+    t: '一个具体时间',
+    body: '所有“再说”“看情况”，换成“周三晚上可以”或“这周不行，下周可以”。',
+  },
+  {
+    t: '一次明说',
+    body: '每周至少一次，把一件“你应该懂”的事，直接说出来。',
+  },
+];
+
+const NO_COMPROMISE = {
+  lead: '难追不是缺点。真正要改的只有一件事：',
+  strong: '别让“值得被爱”这件事，需要别人先追你才能成立。',
+  tail: '标准可以高，门槛可以硬，但要让人看得见门在哪。',
+};
+
+/* ============================================================
+   《你在异性眼里有多难追》· 答题、计分、解锁、结果页
+   依赖 data.js 注入的 PRODUCT / DIMS / LEVELS / TYPES / QUESTIONS / FREE_IDS / ACTIONS / NO_COMPROMISE
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  const CFG = Object.assign(
+    {
+      mode: 'free',
+      buyUrl: '#',
+      fullUrl: '',
+      freeUrl: '',
+      fullCode: 'PURSUIT',
+    },
+    window.__PURSUIT_TEST__ || {}
+  );
+
+  const IS_FULL = CFG.mode === 'full';
+  const FREE_SET = new Set(FREE_IDS);
+  const FREE_QS = QUESTIONS.filter((q) => FREE_SET.has(q.id));
+  const QS = IS_FULL ? QUESTIONS : FREE_QS;
+  const STORAGE_KEY = 'pursuit-index-unlocked-v1:' + String(CFG.fullCode || 'PURSUIT').toUpperCase();
+
+  const $ = (s, r = document) => r.querySelector(s);
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* ---------------- scoring ---------------- */
+
+  function levelFor(score) {
+    return LEVELS.find((l) => score >= l.min && score <= l.max) || LEVELS[LEVELS.length - 1];
+  }
+
+  /* 最低维决定类型；四维完全并列时为均衡型 */
+  function typeFor(dims) {
+    const vals = DIMS.map((d) => dims[d.key]);
+    if (Math.max(...vals) === Math.min(...vals)) return TYPES.BAL;
+    let low = DIMS[0].key;
+    DIMS.forEach((d) => {
+      if (dims[d.key] < dims[low]) low = d.key;
+    });
+    return TYPES[low];
+  }
+
+  function computeWith(qs, answers) {
+    const sums = { S: 0, G: 0, R: 0, C: 0 };
+    qs.forEach((q, i) => {
+      const pick = q.o[answers[i]];
+      if (pick) sums[q.dim] += pick.v;
+    });
+
+    /* 完整版每维 6 题 × 3 分 = 18；免费版每维 2 题 × 3 分 = 6 */
+    const perDimMax = qs.length === 24 ? 18 : 6;
+    const dims = {};
+    DIMS.forEach((d) => {
+      dims[d.key] = Math.round((sums[d.key] / perDimMax) * 100);
+    });
+
+    const difficulty = Math.round(
+      100 - (0.30 * dims.S + 0.25 * dims.G + 0.25 * dims.R + 0.20 * dims.C)
+    );
+
+    return {
+      dims,
+      sums,
+      difficulty,
+      level: levelFor(difficulty),
+      type: typeFor(dims),
+    };
+  }
+
+  /* ---------------- dom helpers ---------------- */
+
+  const state = {
+    answers: [],
+    cur: 0,
+    advancing: false,
+  };
+
+  function scrollTop() {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  function show(id) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('on'));
+    const node = $('#' + id);
+    if (node) node.classList.add('on');
+    scrollTop();
+  }
+
+  function toast(msg) {
+    let node = $('#toast');
+    if (!node) {
+      node = document.createElement('div');
+      node.id = 'toast';
+      node.className = 'toast no-print';
+      node.setAttribute('role', 'status');
+      document.body.appendChild(node);
+    }
+    node.textContent = msg;
+    node.classList.add('show');
+    clearTimeout(node.__timer);
+    node.__timer = setTimeout(() => node.classList.remove('show'), 2200);
+  }
+
+  /* ---------------- radar ---------------- */
+
+  function radarSvg(dims) {
+    const cx = 180;
+    const cy = 172;
+    const R = 116;
+    const labels = DIMS.map((d) => d.key + ' ' + d.name);
+    const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+    const pt = (i, k) => [
+      cx + Math.cos(angles[i]) * R * k,
+      cy + Math.sin(angles[i]) * R * k,
+    ];
+    const fx = (n) => Math.round(n * 100) / 100;
+
+    const rings = [0.25, 0.5, 0.75, 1]
+      .map((k) => {
+        const pts = angles
+          .map((_, i) => {
+            const [x, y] = pt(i, k);
+            return fx(x) + ',' + fx(y);
+          })
+          .join(' ');
+        return `<polygon class="ring${k === 1 ? ' main' : ''}" points="${pts}" />`;
+      })
+      .join('');
+
+    const axes = angles
+      .map((_, i) => {
+        const [x, y] = pt(i, 1);
+        return `<line class="axis" x1="${cx}" y1="${cy}" x2="${fx(x)}" y2="${fx(y)}" />`;
+      })
+      .join('');
+
+    const ticks = [0.25, 0.5, 0.75, 1]
+      .map((k) => {
+        const y = cy - R * k;
+        return `<text class="tick" x="${cx + 7}" y="${fx(y + 3)}" text-anchor="start">${k * 100}</text>`;
+      })
+      .join('') + `<text class="tick" x="${cx + 7}" y="${cy + 13}" text-anchor="start">0</text>`;
+
+    const points = DIMS.map((d, i) => {
+      const [x, y] = pt(i, dims[d.key] / 100);
+      return fx(x) + ',' + fx(y);
+    }).join(' ');
+
+    const dots = DIMS.map((d, i) => {
+      const [x, y] = pt(i, dims[d.key] / 100);
+      return `<circle class="dot" cx="${fx(x)}" cy="${fx(y)}" r="3" />`;
+    }).join('');
+
+    const labs = labels
+      .map((label, i) => {
+        const [x, y] = pt(i, (R + 34) / R);
+        return `<text class="lab" x="${fx(x)}" y="${fx(y)}" text-anchor="middle" dominant-baseline="middle">${esc(label)}</text>`;
+      })
+      .join('');
+
+    return `<svg class="radar" viewBox="-2 0 364 344" role="img" aria-label="四维雷达：信号 ${dims.S}，门槛 ${dims.G}，节奏 ${dims.R}，内核 ${dims.C}">
+      <g>${rings}${axes}</g>
+      <g>${ticks}</g>
+      <polygon class="shape" points="${points}" />
+      <g>${dots}</g>
+      <g>${labs}</g>
+    </svg>`;
+  }
+
+  /* ---------------- result fragments ---------------- */
+
+  function heroBlock(res, withRead) {
+    const active = LEVELS.indexOf(res.level) + 1;
+    const track = LEVELS.map(
+      (l, i) => `<i class="${i < active ? 'on' : ''}"></i>`
+    ).join('');
+    const trackLabels = LEVELS.map((l) => `<span>${l.lv}</span>`).join('');
+
+    return `<div class="sec" style="margin-top:24px">
+      <div class="sec-h"><span class="no">01</span><span>诊断</span><span class="en">DIAGNOSIS</span><span class="rule"></span></div>
+      <div class="scoreline">
+        <div class="score">
+          <div class="big">${res.difficulty}</div>
+          <div class="cap">DIFFICULTY / 难度</div>
+        </div>
+        <div class="lvblock">
+          <div class="lvbadge">${res.level.lv}</div>
+          <div class="lvname">${res.level.name}</div>
+        </div>
+      </div>
+      <div class="track" aria-hidden="true">${track}</div>
+      <div class="track-labels" aria-hidden="true">${trackLabels}</div>
+      <div class="kicker verdict-k">判词 / VERDICT</div>
+      <p class="verdict">“${res.level.verdict}”</p>
+      ${withRead ? `<p class="read">${res.level.read}</p>` : ''}
+      <div class="whisper">
+        <div>
+          <span class="lab">${res.level.whyLabel}</span>
+          ${res.level.why}
+        </div>
+      </div>
+      ${withRead ? `<div class="remind"><b>提醒 / NOTE</b>${res.level.remind}</div>` : ''}
+    </div>`;
+  }
+
+  function dimRows(dims) {
+    return `<div class="dims">
+      ${DIMS.map((d) => {
+        const v = dims[d.key];
+        return `<div class="dim">
+          <div class="k"><span class="code">${d.key}</span><span class="nm">${d.name}</span></div>
+          <div class="bar"><i style="width:${v}%"></i></div>
+          <div class="v">${v}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function readout(dims) {
+    return `<div class="readout">
+      ${DIMS.map((d) => `<div>
+        <div class="s">${d.key} / ${d.en}</div>
+        <div class="n">${dims[d.key]}</div>
+        <div class="t">${d.name}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  function copyText(res) {
+    const dimLine = DIMS.map((d) => `${d.name} ${res.dims[d.key]}`).join(' / ');
+    if (IS_FULL) {
+      return `我在《${PRODUCT.name}》里是 ${res.level.lv} ${res.level.name}，难度 ${res.difficulty}。
+类型：${res.type.name} · ${res.type.one}
+四维：${dimLine}
+“${res.level.verdict}”
+${PRODUCT.tag}`;
+    }
+    return `我在《${PRODUCT.name}》里是 ${res.level.lv} ${res.level.name}，难度 ${res.difficulty}。
+四维粗分：${dimLine}
+“${res.level.verdict}”
+${PRODUCT.tag}`;
+  }
+
+  function copyBlock(res) {
+    const text = copyText(res);
+    return `<div class="copy-block">
+      <p class="copy-note">复制下面这段，发到小红书或朋友圈。带上话题，方便别人找到这份测试。</p>
+      <div class="tagline">${PRODUCT.tag}</div>
+      <button class="btn copy" id="copyBottom" type="button">复制我的结果文案</button>
+      <details class="copy-preview no-print">
+        <summary>查看文案原文</summary>
+        <pre id="copyPre">${esc(text)}</pre>
+      </details>
+    </div>`;
+  }
+
+  function disclaimer() {
+    return `<div class="disclaimer no-print"><div class="in">本测试为娱乐向自我探索，不构成心理诊断或建议</div></div>`;
+  }
+
+  /* ---------------- clipboard ---------------- */
+
+  async function copyToClipboard(text) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) {
+      ok = false;
+    }
+
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      ta.remove();
+    }
+
+    if (ok) {
+      toast('结果文案已复制');
+    } else {
+      const pre = $('#copyPre');
+      if (pre) {
+        const details = pre.closest('details');
+        if (details) details.open = true;
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      toast('复制失败：已选中原文，请长按复制');
+    }
+    return ok;
+  }
+
+  function wireCopy(res) {
+    const text = copyText(res);
+    ['copyTop', 'copyBottom'].forEach((id) => {
+      const btn = $('#' + id);
+      if (btn) {
+        btn.addEventListener('click', () => copyToClipboard(text));
+      }
+    });
+  }
+
+  /* ---------------- result: free ---------------- */
+
+  function renderFree(res) {
+    const r = $('#v-result');
+    r.innerHTML = `
+      <div class="res-meta">
+        <div class="kicker">YOUR RESULT / 你的结果</div>
+        <button class="copy-mini" id="copyTop" type="button">复制我的结果文案</button>
+      </div>
+      ${heroBlock(res, false)}
+      <div class="sec">
+        <div class="sec-h"><span class="no">02</span><span>四维粗分</span><span class="en">DIMENSIONS</span><span class="rule"></span></div>
+        ${dimRows(res.dims)}
+        <p class="sec-note">免费版每维 2 题，得到的是粗分。完整版每维 6 题，四维雷达更稳定。</p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">03</span><span>完整版解锁</span><span class="en">FULL REPORT</span><span class="rule"></span></div>
+        <div class="locked">
+          <div class="locked-head">FULL REPORT / 24 题</div>
+          <div class="locked-title">你还没看到的，<br>是“为什么”。</div>
+          <ul class="locked-list">
+            <li><span class="n">01</span>完整 24 题，四维雷达与分维读数</li>
+            <li><span class="n">02</span>你的类型档案（雾里 / 暗门 / 过山车 / 考场 / 均衡）</li>
+            <li><span class="n">03</span>他最常误会你的三件事</li>
+            <li><span class="n">04</span>三个劝退瞬间</li>
+            <li><span class="n">05</span>五步追击说明书</li>
+            <li><span class="n">06</span>降低阅读成本的三个动作</li>
+          </ul>
+          <button class="btn" id="buy" type="button">解锁完整版</button>
+          <div class="locked-foot">
+            完整版为 24 题。购买后向博主索取口令。
+            ${CFG.fullUrl ? `<br><button class="linkbtn" id="toFull" type="button">已经买过？输入口令进入 →</button>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">04</span><span>把结果发出去</span><span class="en">SHARE</span><span class="rule"></span></div>
+        ${copyBlock(res)}
+      </div>
+      ${disclaimer()}
+    `;
+
+    wireCopy(res);
+    wireBuy();
+    $('#toFull')?.addEventListener('click', () => {
+      if (CFG.fullUrl) window.location.href = CFG.fullUrl;
+    });
+  }
+
+  /* ---------------- result: full ---------------- */
+
+  function renderFull(res) {
+    const t = res.type;
+    const r = $('#v-result');
+    r.innerHTML = `
+      <div class="res-meta">
+        <div class="kicker">FULL REPORT / 完整诊断</div>
+        <button class="copy-mini" id="copyTop" type="button">复制我的结果文案</button>
+      </div>
+      ${heroBlock(res, true)}
+      <div class="sec">
+        <div class="sec-h"><span class="no">02</span><span>四维雷达</span><span class="en">RADAR</span><span class="rule"></span></div>
+        <div class="radar-wrap">${radarSvg(res.dims)}</div>
+        ${readout(res.dims)}
+        <p class="sec-note">刻度 0–100。分数越高，越容易被读懂，也越容易被靠近。</p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">03</span><span>类型档案</span><span class="en">TYPE</span><span class="rule"></span></div>
+        <div class="typecard">
+          <div class="type-kicker">${t.key === 'BAL' ? `TYPE / 四维均衡 ${Math.round((res.dims.S + res.dims.G + res.dims.R + res.dims.C) / 4)}` : `TYPE / 最低维 ${t.key} ${DIMS.find((d) => d.key === t.key).name} ${res.dims[t.key]}`}</div>
+          <div class="type-name">${t.name}</div>
+          <div class="type-one">${t.one}</div>
+          <div class="type-profile">${t.profile}</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">04</span><span>三个误会</span><span class="en">MISREADINGS</span><span class="rule"></span></div>
+        <div class="list">
+          ${t.mistakes.map((m, i) => `<div class="mistake"><span class="n">0${i + 1}</span><span>${m}</span></div>`).join('')}
+        </div>
+        <p class="sec-note">他最常误会你的三件事。不是他故意想错，是你给出的版本太省字。</p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">05</span><span>三个劝退瞬间</span><span class="en">TURN-OFFS</span><span class="rule"></span></div>
+        <div class="moments">
+          ${t.moments.map((m, i) => `<div class="moment"><span class="n">0${i + 1}</span><p>${m}</p></div>`).join('')}
+        </div>
+        <p class="sec-note">不是你做错了什么，是他读到的版本，和你发出的不是同一个。</p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">06</span><span>五步追击说明书</span><span class="en">PLAYBOOK</span><span class="rule"></span></div>
+        <p class="sec-note" style="margin-top:-6px;margin-bottom:10px">写给正在追你的人，也写给想被追到的你。</p>
+        <div class="steps">
+          ${t.steps.map((s, i) => `<div class="step"><span class="n">0${i + 1}</span><p>${s}</p></div>`).join('')}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">07</span><span>降低“阅读成本”的三个动作</span><span class="en">ACTIONS</span><span class="rule"></span></div>
+        ${ACTIONS.map((a) => `<div class="action"><b>${a.t}</b><p>${a.body}</p></div>`).join('')}
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">08</span><span>你不必将就的地方</span><span class="en">NON-NEGOTIABLES</span><span class="rule"></span></div>
+        <div class="compromise">
+          <p>${NO_COMPROMISE.lead}</p>
+          <p><b>${NO_COMPROMISE.strong}</b></p>
+          <p>${NO_COMPROMISE.tail}</p>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="no">09</span><span>把结果发出去</span><span class="en">SHARE</span><span class="rule"></span></div>
+        ${copyBlock(res)}
+      </div>
+      ${disclaimer()}
+    `;
+
+    wireCopy(res);
+  }
+
+  /* ---------------- buy ---------------- */
+
+  function wireBuy() {
+    const btn = $('#buy');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (CFG.buyUrl && CFG.buyUrl !== '#') {
+        window.open(CFG.buyUrl, '_blank', 'noopener');
+      } else {
+        toast('购买链接未配置：把文件顶部的 buyUrl 改成你的店铺链接');
+      }
+    });
+  }
+
+  /* ---------------- intro / quiz ---------------- */
+
+  function brand() {
+    const el = document.createElement('div');
+    el.className = 'brand';
+    el.innerHTML = `<span class="l">PURSUIT INDEX</span><span>${IS_FULL ? 'FULL 24' : 'FREE 08'}</span>`;
+    return el;
+  }
+
+  function mount() {
+    const app = $('#app');
+    app.innerHTML = '';
+    app.appendChild(brand());
+
+    const intro = document.createElement('section');
+    intro.className = 'view intro on';
+    intro.id = 'v-intro';
+    intro.innerHTML = `
+      <div class="kicker">PURSUIT INDEX / 私人诊断</div>
+      <h1 class="hero">你不是难追，<br>你只是让人算不出<br><em>靠近你需要几步。</em></h1>
+      <p class="lead">
+        <span class="thesis">难追不是性格问题，是“可读性”问题。</span>
+        ${IS_FULL
+          ? '回答 24 道题，得到一份完整诊断：四维雷达、类型档案、三个误会、三个劝退瞬间，和一份五步追击说明书。'
+          : '回答 8 道题，得到你的难度等级、四维粗分和一句判词。'}
+      </p>
+      <div class="meta">
+        <span>${QS.length} 道题</span>
+        <span>约 ${IS_FULL ? 6 : 2} 分钟</span>
+        <span>不采集个人信息</span>
+      </div>
+      <button class="btn" id="start" type="button">开始测试</button>
+      <p class="foot-note">凭第一反应作答。没有标准答案，只有你习惯的方式。</p>
+    `;
+    app.appendChild(intro);
+
+    const quiz = document.createElement('section');
+    quiz.className = 'view quiz';
+    quiz.id = 'v-quiz';
+    quiz.innerHTML = `
+      <div class="qhead">
+        <div class="qidx"><span id="qnum">01</span> <span class="total">/ ${String(QS.length).padStart(2, '0')}</span></div>
+        <button class="qback" id="back" type="button">← 上一题</button>
+      </div>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <p class="qhint">选择后自动进入下一题</p>
+    `;
+    app.appendChild(quiz);
+
+    const result = document.createElement('section');
+    result.className = 'view result';
+    result.id = 'v-result';
+    app.appendChild(result);
+
+    $('#start').addEventListener('click', startQuiz);
+    $('#back').addEventListener('click', goBack);
+  }
+
+  function startQuiz() {
+    state.answers = [];
+    state.cur = 0;
+    state.advancing = false;
+    show('v-quiz');
+    renderQ();
+  }
+
+  function goBack() {
+    if (state.advancing) return;
+    if (state.cur > 0) {
+      state.cur -= 1;
+      renderQ();
+      scrollTop();
+    } else {
+      show('v-intro');
+    }
+  }
+
+  function renderQ() {
+    const q = QS[state.cur];
+    $('#qnum').textContent = String(state.cur + 1).padStart(2, '0');
+    $('#prog').style.width = `${(state.cur / QS.length) * 100}%`;
+    $('#qtext').textContent = q.q;
+
+    const box = $('#opts');
+    box.innerHTML = '';
+    q.o.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (state.answers[state.cur] === i ? ' picked' : '');
+      b.dataset.i = String(i);
+      b.innerHTML = `<span class="n">${'ABCD'[i]}</span><span class="t">${esc(o.t)}</span>`;
+      b.addEventListener('click', () => pick(i));
+      box.appendChild(b);
+    });
+
+    $('#back').disabled = false;
+  }
+
+  function pick(i) {
+    if (state.advancing) return;
+    state.answers[state.cur] = i;
+    const buttons = document.querySelectorAll('#opts .opt');
+    buttons.forEach((b, k) => b.classList.toggle('picked', k === i));
+    $('#prog').style.width = `${((state.cur + 1) / QS.length) * 100}%`;
+    state.advancing = true;
+
+    setTimeout(() => {
+      state.advancing = false;
+      if (state.cur < QS.length - 1) {
+        state.cur += 1;
+        renderQ();
+        scrollTop();
+      } else {
+        finish();
+      }
+    }, 220);
+  }
+
+  function finish() {
+    const res = computeWith(QS, state.answers);
+    show('v-result');
+    if (IS_FULL) renderFull(res);
+    else renderFree(res);
+    scrollTop();
+  }
+
+  /* ---------------- keyboard ---------------- */
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const quizOn = $('#v-quiz') && $('#v-quiz').classList.contains('on');
+    if (!quizOn) return;
+
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goBack();
+      return;
+    }
+
+    const key = e.key.toLowerCase();
+    const idx = '1234'.indexOf(key);
+    const letter = 'abcd'.indexOf(key);
+    const i = idx >= 0 ? idx : letter;
+    if (i >= 0) {
+      e.preventDefault();
+      pick(i);
+    }
+  });
+
+  /* ---------------- gate ---------------- */
+
+  function gateMarkup() {
+    const buyLink =
+      CFG.buyUrl && CFG.buyUrl !== '#'
+        ? `<button class="linkbtn" id="gateBuy" type="button">还没有口令？获取完整版 →</button>`
+        : '';
+    const freeLink = CFG.freeUrl
+      ? `<button class="linkbtn" id="toFree" type="button">先做免费的 8 题 →</button>`
+      : '';
+    return `
+      <div class="brand"><span class="l">PURSUIT INDEX</span><span>FULL 24</span></div>
+      <div class="gate-body">
+        <div class="kicker">LIMITED ACCESS / 完整版</div>
+        <h1>输入你拿到的<br><em>完整版口令</em>。</h1>
+        <p class="lead">完整版共 24 题。输入一次，这台设备会记住，下次直接进入。</p>
+        <div class="field">
+          <label for="code">ACCESS CODE / 口令</label>
+          <input class="code-input" id="code" type="text" inputmode="text" autocomplete="off"
+            autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="输入口令">
+          <p class="gate-error" id="gateError" role="alert"></p>
+        </div>
+        <button class="btn" id="unlock" type="button">进入完整版</button>
+        <div class="gate-links">${freeLink}${buyLink}</div>
+        <p class="gate-note">完整版离线运行，不收集任何信息。口令不区分大小写。</p>
+      </div>
+    `;
+  }
+
+  function init() {
+    document.documentElement.dataset.mode = CFG.mode;
+    const gate = $('#gate');
+    const app = $('#app');
+
+    if (!IS_FULL) {
+      if (gate) gate.remove();
+      mount();
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('reset') === '1') {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+    const forceLock = params.get('lock') === '1';
+    let remembered = false;
+    try { remembered = localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
+    if (remembered && !forceLock) {
+      gate.hidden = true;
+      app.hidden = false;
+      mount();
+      return;
+    }
+
+    app.hidden = true;
+    gate.hidden = false;
+    gate.innerHTML = gateMarkup();
+
+    const input = $('#code');
+    const error = $('#gateError');
+    const submit = () => {
+      const value = input.value.trim().toUpperCase();
+      const expected = String(CFG.fullCode || 'PURSUIT').trim().toUpperCase();
+      if (value && value === expected) {
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+        gate.hidden = true;
+        app.hidden = false;
+        mount();
+        scrollTop();
+      } else {
+        error.textContent = value ? '口令不对，再试一次。' : '请先输入口令。';
+        error.classList.add('show');
+        input.select();
+      }
+    };
+
+    $('#unlock').addEventListener('click', submit);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submit();
+      }
+    });
+    input.addEventListener('input', () => error.classList.remove('show'));
+    $('#toFree')?.addEventListener('click', () => {
+      if (CFG.freeUrl) window.location.href = CFG.freeUrl;
+    });
+    $('#gateBuy')?.addEventListener('click', () => {
+      if (CFG.buyUrl && CFG.buyUrl !== '#') {
+        window.open(CFG.buyUrl, '_blank', 'noopener');
+      }
+    });
+  }
+
+  init();
+})();
+
+}
+bootApp();
+</script>
+</body>
+</html>
